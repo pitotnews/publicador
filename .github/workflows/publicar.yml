@@ -1,0 +1,45 @@
+name: Publicar no Instagram
+
+on:
+  schedule:            # horários em UTC (Brasília + 3 h)
+    - cron: "37 10,14,21 * * *"       # começa 23 min antes das 8h, 12h e 19h e espera a hora certa
+    - cron: "7,27,52 11,15,22 * * *"  # reserva, caso o GitHub atrase ou pule o primeiro
+  workflow_dispatch:
+    inputs:
+      publicar:
+        description: "Publicar de verdade? (desmarcado = só simula)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:            # nunca dois ao mesmo tempo, para não repetir post
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Publicar o que estiver no horário
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          MODO: ${{ (github.event_name == 'schedule' || inputs.publicar) && '--publicar --esperar 30' || '' }}
+        run: |
+          export URL_BASE="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/$(git rev-parse HEAD)/aprovados"
+          python3 automacao/publicador.py $MODO
+      - name: Guardar o registro
+        if: always()
+        run: |
+          git add dados/publicados.json
+          git diff --cached --quiet && exit 0
+          git config user.name "pitotnews-publicador"
+          git config user.email "pitotnews@users.noreply.github.com"
+          git commit -m "Registro de publicação"
+          git pull --rebase origin main
+          git push origin HEAD:main
