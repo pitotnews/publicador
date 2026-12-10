@@ -112,7 +112,8 @@ def ja_esta_no_perfil(legenda):
     return any(" ".join((p.get("caption") or "").split()).startswith(inicio) for p in posts)
 
 
-def publicar(pasta, legenda):
+def preparar(pasta, legenda):
+    """Envia a imagem e a legenda como rascunho. Nada aparece no perfil ainda."""
     base = os.environ.get("URL_BASE", "").rstrip("/")
     if not base.startswith("https://"):
         raise RuntimeError("URL_BASE não definida: a imagem precisa de um endereço público.")
@@ -127,7 +128,7 @@ def publicar(pasta, legenda):
         time.sleep(4)
     else:
         raise RuntimeError("O Instagram demorou demais para processar a imagem.")
-    return api(f"{CONTA}/media_publish", {"creation_id": rascunho})["id"]
+    return rascunho
 
 
 def horario(nome):
@@ -190,16 +191,22 @@ def main():
         elif not args.publicar:
             print(f"- {pasta.name}: seria publicado agora")
         else:
-            # Anota ANTES: se algo cair no meio, o post fica para conferência manual em vez de sair duas vezes
+            try:
+                rascunho = preparar(pasta, legenda)
+            except Exception as e:  # noqa: BLE001
+                falhas += 1               # nada foi ao ar: não anota, para a próxima execução tentar de novo
+                print(f"- {pasta.name}: a preparação falhou, a próxima execução tenta de novo: {e}")
+                continue
+            # Anota ANTES de publicar: se algo cair no meio, fica para conferência manual em vez de sair duas vezes
             reg[pasta.name] = {"estado": "em andamento, conferir no perfil", "inicio": agora.isoformat()}
             gravar_registro(reg)
             try:
-                reg[pasta.name] = {"estado": "publicado", "id": publicar(pasta, legenda),
+                reg[pasta.name] = {"estado": "publicado", "id": api(f"{CONTA}/media_publish", {"creation_id": rascunho})["id"],
                                    "quando": datetime.now(BRASILIA).isoformat(timespec="seconds")}
                 print(f"- {pasta.name}: PUBLICADO")
             except Exception as e:  # noqa: BLE001
                 falhas += 1
-                reg[pasta.name] = {"estado": "falhou, conferir no perfil", "erro": str(e)}
+                reg[pasta.name] = {"estado": "falhou ao publicar, conferir no perfil", "erro": str(e)}
                 print(f"- {pasta.name}: FALHOU: {e}")
             gravar_registro(reg)
     return 1 if falhas else 0
