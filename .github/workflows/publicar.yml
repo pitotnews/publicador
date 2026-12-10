@@ -2,8 +2,9 @@ name: Publicar no Instagram
 
 on:
   schedule:            # horários em UTC (Brasília + 3 h)
-    - cron: "37 10,14,21 * * *"       # começa 23 min antes das 8h, 12h e 19h e espera a hora certa
-    - cron: "7,27,52 11,15,22 * * *"  # reserva, caso o GitHub atrase ou pule o primeiro
+    # O GitHub atrasa muito: chama várias vezes desde ~2h30 antes. A primeira que rodar espera a hora certa;
+    # as outras ficam na fila e servem de reserva. Horas em UTC: 8h, 12h e 19h de Brasília = 11h, 15h e 22h.
+    - cron: "23,53 8-15,19-22 * * *"
   workflow_dispatch:
     inputs:
       publicar:
@@ -21,15 +22,20 @@ concurrency:            # nunca dois ao mesmo tempo, para não repetir post
 jobs:
   publicar:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 200
     steps:
       - uses: actions/checkout@v7
         with:
           ref: main
+      - name: Esperar o horário e buscar os aprovados mais recentes
+        if: github.event_name == 'schedule'
+        run: |
+          python3 automacao/esperar.py
+          git pull --ff-only origin main
       - name: Publicar o que estiver no horário
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
-          MODO: ${{ (github.event_name == 'schedule' || inputs.publicar) && '--publicar --esperar 30' || '' }}
+          MODO: ${{ (github.event_name == 'schedule' || inputs.publicar) && '--publicar --esperar 5' || '' }}
         run: |
           export URL_BASE="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/$(git rev-parse HEAD)/aprovados"
           python3 automacao/publicador.py $MODO
