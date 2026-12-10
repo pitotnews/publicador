@@ -92,6 +92,8 @@ def conferir(pasta):
         for linha in ("Fonte:", "Imagem:"):
             if linha not in legenda:
                 problemas.append(f'legenda sem a linha "{linha}"')
+        if re.search(r"CC BY", legenda) and "creativecommons.org/" not in legenda:
+            problemas.append("crédito Creative Commons sem o endereço da licença")
     return legenda, problemas
 
 
