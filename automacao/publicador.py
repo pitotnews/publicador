@@ -160,6 +160,11 @@ def main():
     agora = datetime.now(BRASILIA)
     print(f"{'PUBLICAÇÃO' if args.publicar else 'SIMULAÇÃO (nada será publicado)'}: {agora:%d/%m/%Y %H:%M}")
 
+    try:
+        print(f"Conectado ao Instagram como @{api(CONTA + '?fields=username')['username']}")
+    except Exception as e:  # noqa: BLE001
+        print(f"SEM CONEXÃO com o Instagram: {e}")
+        return 1
     if not pastas:
         print("Nenhum post em aprovados.")
     for pasta in pastas:
