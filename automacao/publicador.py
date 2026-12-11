@@ -1,6 +1,7 @@
 """Publica no @pitotnews, pela API oficial do Instagram, os posts que o dono aprovou.
 
-Só olha a pasta `aprovados/`. Cada post é uma subpasta "AAAA-MM-DD HHh - assunto" com post.jpg e descricao.txt.
+Só olha a pasta `aprovados/`. Cada post é uma subpasta "AAAA-MM-DD HHh - assunto" com descricao.txt e
+post.jpg (imagem única) OU 1.jpg, 2.jpg, 3.jpg... (carrossel, de 2 a 10 imagens, na ordem dos números).
 
   python3 automacao/publicador.py                # SIMULAÇÃO: confere tudo e não publica nada
   python3 automacao/publicador.py --publicar     # publica o que estiver no horário
@@ -69,18 +70,31 @@ def tamanho_jpeg(dados):
     return None
 
 
+def imagens(pasta):
+    """post.jpg (imagem única) ou 1.jpg, 2.jpg... (carrossel), na ordem. Lista vazia se não houver nenhuma."""
+    if (pasta / "post.jpg").exists():
+        return [pasta / "post.jpg"]
+    numeradas = sorted((p for p in pasta.glob("*.jpg") if p.stem.isdigit()), key=lambda p: int(p.stem))
+    return numeradas
+
+
 def conferir(pasta):
     """Devolve (legenda, lista_de_problemas)."""
     problemas, legenda = [], ""
-    img, txt = pasta / "post.jpg", pasta / "descricao.txt"
-    if not img.exists():
-        problemas.append("falta post.jpg")
-    else:
+    txt, imgs = pasta / "descricao.txt", imagens(pasta)
+    if not imgs:
+        problemas.append("falta post.jpg (ou 1.jpg, 2.jpg... para carrossel)")
+    elif len(imgs) > 1:
+        if [int(p.stem) for p in imgs] != list(range(1, len(imgs) + 1)):
+            problemas.append("carrossel com numeração falhando (use 1.jpg, 2.jpg, 3.jpg...)")
+        if len(imgs) > 10:
+            problemas.append("carrossel com mais de 10 imagens")
+    for img in imgs:
         t = tamanho_jpeg(img.read_bytes())
         if not t:
-            problemas.append("post.jpg não é um JPEG válido")
+            problemas.append(f"{img.name} não é um JPEG válido")
         elif abs(t[0] / t[1] - 0.8) > 0.01:
-            problemas.append(f"imagem {t[0]}x{t[1]} não está em 4:5")
+            problemas.append(f"{img.name} com {t[0]}x{t[1]} não está em 4:5")
     if not txt.exists():
         problemas.append("falta descricao.txt")
     else:
@@ -89,8 +103,8 @@ def conferir(pasta):
             problemas.append(f"legenda com {len(legenda)} caracteres (limite 2200)")
         if len(re.findall(r"#\w+", legenda)) > 30:
             problemas.append("mais de 30 hashtags")
-        for linha in ("Fonte:", "Imagem:"):
-            if linha not in legenda:
+        for linha, padrao in (("Fonte:", r"\bFontes?:"), ("Imagem:", r"\bImage(?:m|ns):")):
+            if not re.search(padrao, legenda):
                 problemas.append(f'legenda sem a linha "{linha}"')
         if re.search(r"CC BY", legenda) and "creativecommons.org/" not in legenda:
             problemas.append("crédito Creative Commons sem o endereço da licença")
@@ -112,23 +126,27 @@ def ja_esta_no_perfil(legenda):
     return any(" ".join((p.get("caption") or "").split()).startswith(inicio) for p in posts)
 
 
-def preparar(pasta, legenda):
-    """Envia a imagem e a legenda como rascunho. Nada aparece no perfil ainda."""
-    base = os.environ.get("URL_BASE", "").rstrip("/")
-    if not base.startswith("https://"):
-        raise RuntimeError("URL_BASE não definida: a imagem precisa de um endereço público.")
-    url = f"{base}/{urllib.parse.quote(pasta.name)}/post.jpg"
-    rascunho = api(f"{CONTA}/media", {"image_url": url, "caption": legenda})["id"]
+def esperar_pronto(rascunho):
     for _ in range(30):
         estado = api(f"{rascunho}?fields=status_code").get("status_code")
         if estado == "FINISHED":
-            break
+            return rascunho
         if estado in ("ERROR", "EXPIRED"):
             raise RuntimeError(f"O Instagram recusou a imagem ({estado}).")
         time.sleep(4)
-    else:
-        raise RuntimeError("O Instagram demorou demais para processar a imagem.")
-    return rascunho
+    raise RuntimeError("O Instagram demorou demais para processar a imagem.")
+
+
+def preparar(pasta, legenda):
+    """Envia a(s) imagem(ns) e a legenda como rascunho. Nada aparece no perfil ainda."""
+    base = os.environ.get("URL_BASE", "").rstrip("/")
+    if not base.startswith("https://"):
+        raise RuntimeError("URL_BASE não definida: a imagem precisa de um endereço público.")
+    urls = [f"{base}/{urllib.parse.quote(pasta.name)}/{img.name}" for img in imagens(pasta)]
+    if len(urls) == 1:
+        return esperar_pronto(api(f"{CONTA}/media", {"image_url": urls[0], "caption": legenda})["id"])
+    filhos = [esperar_pronto(api(f"{CONTA}/media", {"image_url": u, "is_carousel_item": "true"})["id"]) for u in urls]
+    return esperar_pronto(api(f"{CONTA}/media", {"media_type": "CAROUSEL", "children": ",".join(filhos), "caption": legenda})["id"])
 
 
 def horario(nome):
