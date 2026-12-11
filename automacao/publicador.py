@@ -1,7 +1,8 @@
 """Publica no @pitotnews, pela API oficial do Instagram, os posts que o dono aprovou.
 
 Só olha a pasta `aprovados/`. Cada post é uma subpasta "AAAA-MM-DD HHh - assunto" com descricao.txt e
-post.jpg (imagem única) OU 1.jpg, 2.jpg, 3.jpg... (carrossel, de 2 a 10 imagens, na ordem dos números).
+post.jpg (imagem única) OU 1.jpg, 2.jpg, 3.jpg... (carrossel, de 2 a 10 imagens) OU reels.mp4 (Reels).
+Regra do dono: terça e sexta às 19h são SÓ Reels.
 
   python3 automacao/publicador.py                # SIMULAÇÃO: confere tudo e não publica nada
   python3 automacao/publicador.py --publicar     # publica o que estiver no horário
@@ -70,6 +71,17 @@ def tamanho_jpeg(dados):
     return None
 
 
+DIAS_DE_REELS = (1, 4)                           # terça e sexta (segunda = 0)
+HORA_DOS_REELS = 19
+VIDEO_MAX_MB = 95                                # o GitHub não aceita arquivos acima de 100 MB
+
+
+def video(pasta):
+    """reels.mp4, se a pasta for de Reels."""
+    v = pasta / "reels.mp4"
+    return v if v.exists() else None
+
+
 def imagens(pasta):
     """post.jpg (imagem única) ou 1.jpg, 2.jpg... (carrossel), na ordem. Lista vazia se não houver nenhuma."""
     if (pasta / "post.jpg").exists():
@@ -81,8 +93,20 @@ def imagens(pasta):
 def conferir(pasta):
     """Devolve (legenda, lista_de_problemas)."""
     problemas, legenda = [], ""
-    txt, imgs = pasta / "descricao.txt", imagens(pasta)
-    if not imgs:
+    txt, imgs, vid = pasta / "descricao.txt", imagens(pasta), video(pasta)
+    hora = horario(pasta.name)
+    if hora and hora.weekday() in DIAS_DE_REELS and hora.hour == HORA_DOS_REELS and not vid:
+        problemas.append("terça e sexta às 19h são só Reels (falta reels.mp4)")
+    if vid:
+        dados = vid.read_bytes()[:12]
+        if dados[4:8] != b"ftyp":
+            problemas.append("reels.mp4 não é um vídeo MP4 válido")
+        if vid.stat().st_size > VIDEO_MAX_MB * 1024 * 1024:
+            problemas.append(f"reels.mp4 maior que {VIDEO_MAX_MB} MB")
+        if imgs:
+            problemas.append("pasta tem vídeo e imagens ao mesmo tempo: deixe só um formato")
+        imgs = []
+    elif not imgs:
         problemas.append("falta post.jpg (ou 1.jpg, 2.jpg... para carrossel)")
     elif len(imgs) > 1:
         if [int(p.stem) for p in imgs] != list(range(1, len(imgs) + 1)):
@@ -103,7 +127,8 @@ def conferir(pasta):
             problemas.append(f"legenda com {len(legenda)} caracteres (limite 2200)")
         if len(re.findall(r"#\w+", legenda)) > 30:
             problemas.append("mais de 30 hashtags")
-        for linha, padrao in (("Fonte:", r"\bFontes?:"), ("Imagem:", r"\bImage(?:m|ns):")):
+        credito = ("Vídeo:", r"\bV[íi]deo(?:/Video)?:") if vid else ("Imagem:", r"\bImage(?:m|ns)(?:/Images?)?:")
+        for linha, padrao in (("Fonte:", r"\bFontes?(?:/Sources?)?:"), credito):
             if not re.search(padrao, legenda):
                 problemas.append(f'legenda sem a linha "{linha}"')
         if re.search(r"CC BY", legenda) and "creativecommons.org/" not in legenda:
@@ -126,15 +151,15 @@ def ja_esta_no_perfil(legenda):
     return any(" ".join((p.get("caption") or "").split()).startswith(inicio) for p in posts)
 
 
-def esperar_pronto(rascunho):
-    for _ in range(30):
+def esperar_pronto(rascunho, tentativas=30, pausa=4):
+    for _ in range(tentativas):
         estado = api(f"{rascunho}?fields=status_code").get("status_code")
         if estado == "FINISHED":
             return rascunho
         if estado in ("ERROR", "EXPIRED"):
-            raise RuntimeError(f"O Instagram recusou a imagem ({estado}).")
-        time.sleep(4)
-    raise RuntimeError("O Instagram demorou demais para processar a imagem.")
+            raise RuntimeError(f"O Instagram recusou o arquivo ({estado}).")
+        time.sleep(pausa)
+    raise RuntimeError("O Instagram demorou demais para processar o arquivo.")
 
 
 def preparar(pasta, legenda):
@@ -142,6 +167,10 @@ def preparar(pasta, legenda):
     base = os.environ.get("URL_BASE", "").rstrip("/")
     if not base.startswith("https://"):
         raise RuntimeError("URL_BASE não definida: a imagem precisa de um endereço público.")
+    if video(pasta):                              # Reels: o vídeo leva mais tempo para processar (até ~10 min)
+        url = f"{base}/{urllib.parse.quote(pasta.name)}/reels.mp4"
+        return esperar_pronto(api(f"{CONTA}/media", {"media_type": "REELS", "video_url": url, "caption": legenda,
+                                                     "share_to_feed": "true"})["id"], tentativas=60, pausa=10)
     urls = [f"{base}/{urllib.parse.quote(pasta.name)}/{img.name}" for img in imagens(pasta)]
     if len(urls) == 1:
         return esperar_pronto(api(f"{CONTA}/media", {"image_url": urls[0], "caption": legenda})["id"])
