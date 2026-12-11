@@ -1,0 +1,14 @@
+A fabricante chinesa de baterias EVE Energy, fornecedora da BMW, apresentou nesta semana uma célula feita para carros de corrida que, segundo a empresa, carrega e descarrega a mais de 100C. Na teoria, isso significa ir de vazia a cheia em 36 segundos.
+
+O número vem de uma conta simples. Na escala "C", 1C é a corrente que enche uma bateria em uma hora. A 100C, ela enche em um centésimo de hora: 36 segundos. A empresa diz ainda que a célula entrega potência cerca de 30 vezes maior que a de um carro elétrico comum acelerando ao máximo.
+
+O difícil é o calor. Quanto mais rápida a carga, mais energia vira calor dentro da célula, e o lítio pode se depositar de forma irregular, o que desgasta a bateria. A EVE afirma ter ampliado em 40 °C a faixa de temperatura em que a célula trabalha, mas não revelou a química usada.
+
+Há outros limites. Os números ainda não foram testados por ninguém de fora, e valem para a célula, não para um carro inteiro. Encher assim a bateria de 75 kWh de um elétrico comum exigiria cerca de 7,5 megawatts, mais de 20 vezes a potência de um carregador rápido de 350 kW. Por isso, o primeiro destino são as pistas, onde a energia recuperada nas frenagens precisa voltar para a bateria em segundos.
+
+Na foto, um carro da Fórmula E no E-Prix de Berlim de 2023. Ele não usa a nova bateria.
+
+Fonte: anúncio da EVE Energy de 9 de dezembro de 2026, reproduzido por CarNewsChina e Battery-Tech.
+Imagem: "Berlin E-Prix 2023 1DX 0907", de Steffen Prößdorf (CC BY-SA 4.0), via Wikimedia Commons. Recortada e com texto adicionado; esta versão segue a mesma licença: creativecommons.org/licenses/by-sa/4.0
+
+#engenharia #engenhariaeletrica #baterias #carroeletrico #formulae
