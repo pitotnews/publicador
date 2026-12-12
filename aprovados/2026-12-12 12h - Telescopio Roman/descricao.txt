@@ -1,0 +1,14 @@
+O telescópio espacial Nancy Grace Roman, da NASA, mostrou suas primeiras imagens. A primeira delas, do complexo da Nebulosa de Carina, tem cerca de 1,3 bilhão de pixels e 2,5 milhões de estrelas, segundo o administrador da NASA, Jared Isaacman. É tanta informação que nenhuma tela na Terra consegue exibi-la em resolução total.
+
+O que impressiona não é só a nitidez, é a escala. O Roman tem um espelho de 2,4 metros, o mesmo tamanho do Hubble, mas sua câmera de quase 300 megapixels enxerga um campo pelo menos 100 vezes maior. Na prática, ele consegue mapear o céu mil vezes mais rápido que o Hubble, mantendo uma sensibilidade parecida.
+
+Para isso funcionar, a engenharia teve de resolver outro problema: o volume de dados. O telescópio envia cerca de 1,4 terabyte por dia para a Terra, a partir de um ponto a cerca de 1,5 milhão de quilômetros daqui.
+
+Lançado neste ano num foguete Falcon Heavy, o Roman foi entregue antes do prazo e abaixo do orçamento, segundo a NASA. Seu espelho veio de uma doação do NRO, o escritório de satélites de reconhecimento dos Estados Unidos.
+
+Na imagem, um recorte da Nebulosa de Carina, uma região de formação de estrelas na Via Láctea.
+
+Fonte: NASA, transmissão das primeiras imagens do Roman (07/12/2026) e página oficial da imagem.
+Imagem: NASA, STScI, Caltech/IPAC. Recortada e com texto adicionado.
+
+#engenharia #espaco #astronomia #nasa #telescopio
