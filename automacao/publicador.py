@@ -127,7 +127,7 @@ def conferir(pasta):
             problemas.append(f"legenda com {len(legenda)} caracteres (limite 2200)")
         if len(re.findall(r"#\w+", legenda)) > 30:
             problemas.append("mais de 30 hashtags")
-        credito = ("Vídeo:", r"\bV[íi]deo(?:/Video)?:") if vid else ("Imagem:", r"\bImage(?:m|ns)(?:/Images?)?:")
+        credito = ("Vídeo:", r"\bV[íi]deos?(?:/Videos?)?:") if vid else ("Imagem:", r"\bImage(?:m|ns)(?:/Images?)?:")
         for linha, padrao in (("Fonte:", r"\bFontes?(?:/Sources?)?:"), credito):
             if not re.search(padrao, legenda):
                 problemas.append(f'legenda sem a linha "{linha}"')
