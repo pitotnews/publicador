@@ -1,0 +1,18 @@
+Na Escócia existe um elevador de barcos que gira. A Falkirk Wheel, inaugurada em 2002, liga dois canais com 24 metros de desnível e é o único elevador de barcos giratório do mundo.
+
+Antes dela, a ligação era feita por 11 eclusas, e a travessia levava quase um dia inteiro. Hoje, a roda de 35 metros de diâmetro gira meia volta e leva os barcos de um canal ao outro em poucos minutos.
+
+O truque é o princípio de Arquimedes. Cada uma das duas "banheiras" da roda carrega 250 mil litros de água. Quando um barco entra, ele empurra para fora exatamente o próprio peso em água. Por isso, os dois lados pesam sempre o mesmo, e o motor só precisa vencer o atrito: meia volta gasta cerca de 1,5 kWh, a energia de ferver oito chaleiras.
+
+ENGLISH
+Scotland has a boat lift that rotates. Opened in 2002, the Falkirk Wheel links two canals with a 24-metre height difference and is the only rotating boat lift in the world.
+
+Before it, boats had to pass through 11 locks, a trip that took most of a day. Now the 35-metre wheel turns half a revolution and carries boats between the canals in a few minutes.
+
+The trick is Archimedes' principle. Each of the wheel's two caissons holds 250,000 litres of water. When a boat enters, it pushes out exactly its own weight in water, so both sides always weigh the same and the motors only have to overcome friction: half a turn uses about 1.5 kWh, roughly the energy to boil eight kettles.
+
+Fonte/Source: verbete "Falkirk Wheel" da Wikipedia (British Waterways / Scottish Canals).
+Vídeos/Videos: "Falkirk Wheel Timelapse, Scotland", de Diliff (CC BY-SA 3.0); "Falkirk Wheel", de Petoft (CC BY 3.0); "Falkirk Wheel Timelapse from Inside a Boat" e "Falkirk Wheel doors in operation", de Z22 (CC BY-SA 4.0), via Wikimedia Commons. Editados e com texto adicionado; esta versão segue a licença CC BY-SA 4.0: creativecommons.org/licenses/by-sa/4.0
+Música/Music: "Celtic Impulse", de Kevin MacLeod (incompetech.com), CC BY 3.0: creativecommons.org/licenses/by/3.0
+
+#engenharia #engenhariamecanica #curiosidades #escocia #arquimedes
