@@ -1,0 +1,13 @@
+Eles não são animais e não têm motor. Os Strandbeest ("bichos de praia", em holandês) são esqueletos de cano de PVC que andam sozinhos pelas praias da Holanda, empurrados só pelo vento. No vídeo, quem fala é o criador deles, Theo Jansen, que estudou física em Delft e constrói essas máquinas desde 1990.
+
+O segredo está nas pernas: um sistema de barras ligadas em triângulos transforma o giro de um eixo em passos, e isso faz o bicho andar na areia muito melhor do que andaria sobre rodas. As medidas das barras foram refinadas com programas de computador que "evoluem" o desenho, inspirados na evolução natural.
+
+Como Jansen conta, as asas no alto ondulam com o vento e movem pequenas bombas que guardam ar comprimido em garrafas PET: uma energia de reserva para andar quando o vento para. Os modelos mais avançados também percebem quando entram na água e se afastam dela. A cada ano nasce um bicho novo, e no outono o anterior é declarado "extinto".
+
+ENGLISH
+They are not animals and have no motor. Theo Jansen's Strandbeests ("beach beasts") are PVC skeletons that walk along Dutch beaches pushed only by the wind; in the video, Jansen himself explains them. Bars linked in triangles turn the rotation of an axle into steps, refined with computer programs inspired by evolution. Wings on top flap in the wind and drive small pumps that store compressed air in plastic bottles, a reserve of energy for walking when the wind drops. Every year a new beast is born, and in autumn the old one is declared "extinct".
+
+Fonte/Source: Theo Jansen (Kunstmuseum Den Haag); verbetes "Theo Jansen" e "Jansen's linkage" da Wikipedia.
+Vídeos/Videos: "Opbouw strandbeest - Theo Jansen" e "OMNIA", do Gemeentemuseum / Kunstmuseum Den Haag (CC BY-SA 3.0); "Het Strandbeest van kunstenaar Theo Jansen loopt over het Binnenhof", da Tweede Kamer der Staten-Generaal (CC BY 3.0), via Wikimedia Commons. Editados, legendados e com texto adicionado; esta versão segue a licença CC BY-SA 3.0: creativecommons.org/licenses/by-sa/3.0
+
+#engenharia #engenhariamecanica #curiosidades #strandbeest #mecanismos
