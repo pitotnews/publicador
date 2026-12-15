@@ -95,7 +95,9 @@ def conferir(pasta):
     problemas, legenda = [], ""
     txt, imgs, vid = pasta / "descricao.txt", imagens(pasta), video(pasta)
     hora = horario(pasta.name)
-    if hora and hora.weekday() in DIAS_DE_REELS and hora.hour == HORA_DOS_REELS and not vid:
+    # exceção pontual autorizada pelo dono: arquivo "excecao-feed.txt" na pasta libera post de feed nesse horário
+    if hora and hora.weekday() in DIAS_DE_REELS and hora.hour == HORA_DOS_REELS and not vid \
+            and not (pasta / "excecao-feed.txt").exists():
         problemas.append("terça e sexta às 19h são só Reels (falta reels.mp4)")
     if vid:
         dados = vid.read_bytes()[:12]
