@@ -1,14 +1,13 @@
+Curiosidades da Engenharia #1 🏗️
+
 Há exatamente 25 anos, em 15 de dezembro de 2001, a Torre de Pisa reabriu ao público. E ela quase caiu antes disso.
 
-Em 1990, a torre já pendia 5 graus e meio e foi fechada. Em 1995, os engenheiros congelaram o solo embaixo dela com nitrogênio líquido, a 196 graus negativos, para instalar cabos de aço. Só que a água congelada se expande, e quando o gelo derreteu o solo cedeu: a torre começou a tombar mais, dia após dia. A equipe chamou aquela noite de Setembro Negro.
+Em 1990, a torre já pendia 5 graus e meio e foi fechada. Em 1995, os engenheiros congelaram o solo embaixo dela com nitrogênio líquido, a 196 graus negativos, para instalar cabos de aço. Só que a água congelada se expande, e quando o gelo derreteu o solo cedeu: na noite de 7 de setembro de 1995, a torre tombou mais do que no ano inteiro anterior. A equipe chamou aquela noite de Setembro Negro.
 
 A solução foi o contrário do que parece: tirar terra. Com brocas inclinadas, retiraram cerca de 38 m³ de solo, aos poucos, embaixo do lado mais alto (o norte). Sem apoio desse lado, a torre foi assentando de volta. Ela recuou cerca de 45 centímetros, reabriu em 2001 e, desde 2008, parou de se mexer.
 
-ENGLISH
-Exactly 25 years ago, on 15 December 2001, the Leaning Tower of Pisa reopened. It almost fell before that. Closed in 1990 at 5.5 degrees, it got worse in 1995, when ground freezing with liquid nitrogen backfired ("Black September"). The fix was the opposite: inclined drills slowly removed about 38 m³ of soil under the high (north) side, and the tower settled back about 45 cm. It reopened in 2001 and has stopped moving since 2008.
+Fonte: Burland, Jamiolkowski e Viggiani, "The Stabilisation of the Leaning Tower of Pisa" (Soils and Foundations, 2003); Opera della Primaziale Pisana.
+Vídeo: colagem animada Pitot News. Imagens (via Wikimedia Commons): Torre de Pisa, Julian Lupyan (CC0); Jean-Baptiste Isabey, 1822 (domínio público); gravura de 1839 (domínio público); Fratelli Alinari (domínio público); Rijksmuseum (CC0); flocos de neve, Wilson A. Bentley (domínio público); patentes de brocas de terra de 1875, US Patent Office (domínio público); diagrama de congelamento do solo, US DoT (domínio público); manícula (domínio público); nitrogênio líquido, Cory Doctorow (CC BY-SA 2.0). Editadas em colagem; esta versão segue a licença CC BY-SA 2.0: creativecommons.org/licenses/by-sa/2.0
+Narração gerada por IA (elevenlabs.io).
 
-Fonte/Source: Burland, Jamiolkowski e Viggiani, "The Stabilisation of the Leaning Tower of Pisa" (Soils and Foundations, 2003); Opera della Primaziale Pisana.
-Vídeo/Video: colagem animada Pitot News. Imagens/Images (via Wikimedia Commons): Torre de Pisa, Julian Lupyan (CC0); Jean-Baptiste Isabey, 1822 (domínio público); gravura de 1839 (domínio público); Fratelli Alinari (domínio público); Rijksmuseum (CC0); flocos de neve, Wilson A. Bentley (domínio público); patentes de brocas de terra de 1875, US Patent Office (domínio público); diagrama de congelamento do solo, US DoT (domínio público); manícula (domínio público); nitrogênio líquido, Cory Doctorow (CC BY-SA 2.0). Editadas em colagem; esta versão segue a licença CC BY-SA 2.0: creativecommons.org/licenses/by-sa/2.0
-Narração provisória gerada por IA (elevenlabs.io). / AI-generated narration (elevenlabs.io).
-
-#engenharia #engenhariacivil #torredepisa #geotecnia #historia
+#curiosidades #engenharia #engenhariacivil #torredepisa #geotecnia #historia
