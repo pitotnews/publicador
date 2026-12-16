@@ -83,5 +83,9 @@
   "estado": "publicado",
   "id": "18189688735421670",
   "quando": "2026-12-16T08:00:19-03:00"
+ },
+ "2026-12-16 19h - Reels Submarino nuclear (postado à mão pelo dono)": {
+  "estado": "publicado manualmente pelo dono no app (horário ocupado; reserva não deve sair)",
+  "quando": "2026-12-16T19:00:00-03:00"
  }
 }
