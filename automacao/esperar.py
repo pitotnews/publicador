@@ -3,7 +3,7 @@ O GitHub costuma atrasar os agendamentos em mais de uma hora; por isso o program
 import time
 from datetime import datetime, timedelta, timezone
 
-HORARIOS, LIMITE = (8, 12, 19), 165
+HORARIOS, LIMITE = (8, 19), 165
 BRASILIA = timezone(timedelta(hours=-3))
 
 

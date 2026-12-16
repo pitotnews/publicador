@@ -16,6 +16,7 @@ import argparse
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 import urllib.error
@@ -26,6 +27,9 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 APROVADOS = RAIZ / "aprovados"
+RESERVA = RAIZ / "reserva"                         # posts de segurança, aprovados pelo dono, atemporais
+HORARIOS = (8, 19)                                # horários fixos (decisão do dono, 16/12)
+FOLGA_RESERVA = timedelta(minutes=10)             # se nada sair até 10 min depois do horário, sai um da reserva
 REGISTRO = RAIZ / "dados" / "publicados.json"
 API = "https://graph.facebook.com/v27.0/"
 CONTA = "17841465473963513"                      # @pitotnews
@@ -107,6 +111,9 @@ def conferir(pasta):
             problemas.append(f"reels.mp4 maior que {VIDEO_MAX_MB} MB")
         if imgs:
             problemas.append("pasta tem vídeo e imagens ao mesmo tempo: deixe só um formato")
+        capa = pasta / "capa.jpg"                 # capa própria do Reels (opcional)
+        if capa.exists() and (capa.read_bytes()[:2] != b"\xff\xd8" or capa.stat().st_size > 8 * 1024 * 1024):
+            problemas.append("capa.jpg precisa ser JPEG de até 8 MB")
         imgs = []
     elif not imgs:
         problemas.append("falta post.jpg (ou 1.jpg, 2.jpg... para carrossel)")
@@ -130,9 +137,16 @@ def conferir(pasta):
         if len(re.findall(r"#\w+", legenda)) > 30:
             problemas.append("mais de 30 hashtags")
         credito = ("Vídeo:", r"\bV[íi]deos?(?:/Videos?)?:") if vid else ("Imagem:", r"\bImage(?:m|ns)(?:/Images?)?:")
-        for linha, padrao in (("Fonte:", r"\bFontes?(?:/Sources?)?:"), credito):
-            if not re.search(padrao, legenda):
-                problemas.append(f'legenda sem a linha "{linha}"')
+        # vídeos (regra do dono, 16/12): fontes e créditos ficam na página de referências do site, e a descrição só aponta para lá
+        ref = re.search(r"pitotnews\.github\.io/referencias(?:#([\w-]+))?", legenda) if vid else None
+        if ref:
+            pagina = RAIZ / "site" / "referencias.html"
+            if pagina.exists() and ref.group(1) and f'id="{ref.group(1)}"' not in pagina.read_text(encoding="utf-8"):
+                problemas.append(f'o vídeo "#{ref.group(1)}" ainda não está na página de referências (site/referencias.html)')
+        else:
+            for linha, padrao in (("Fonte:", r"\bFontes?(?:/Sources?)?:"), credito):
+                if not re.search(padrao, legenda):
+                    problemas.append(f'legenda sem a linha "{linha}"' + (" (ou a frase com pitotnews.github.io/referencias)" if vid else ""))
         if re.search(r"CC BY", legenda) and "creativecommons.org/" not in legenda:
             problemas.append("crédito Creative Commons sem o endereço da licença")
     return legenda, problemas
@@ -167,12 +181,16 @@ def esperar_pronto(rascunho, tentativas=30, pausa=4):
 def preparar(pasta, legenda):
     """Envia a(s) imagem(ns) e a legenda como rascunho. Nada aparece no perfil ainda."""
     base = os.environ.get("URL_BASE", "").rstrip("/")
+    if pasta.parent == RESERVA and base.endswith("/aprovados"):
+        base = base[: -len("/aprovados")] + "/reserva"
     if not base.startswith("https://"):
         raise RuntimeError("URL_BASE não definida: a imagem precisa de um endereço público.")
     if video(pasta):                              # Reels: o vídeo leva mais tempo para processar (até ~10 min)
         url = f"{base}/{urllib.parse.quote(pasta.name)}/reels.mp4"
-        return esperar_pronto(api(f"{CONTA}/media", {"media_type": "REELS", "video_url": url, "caption": legenda,
-                                                     "share_to_feed": "true"})["id"], tentativas=60, pausa=10)
+        dados = {"media_type": "REELS", "video_url": url, "caption": legenda, "share_to_feed": "true"}
+        if (pasta / "capa.jpg").exists():         # capa própria (aparece no perfil e na grade)
+            dados["cover_url"] = f"{base}/{urllib.parse.quote(pasta.name)}/capa.jpg"
+        return esperar_pronto(api(f"{CONTA}/media", dados)["id"], tentativas=60, pausa=10)
     urls = [f"{base}/{urllib.parse.quote(pasta.name)}/{img.name}" for img in imagens(pasta)]
     if len(urls) == 1:
         return esperar_pronto(api(f"{CONTA}/media", {"image_url": urls[0], "caption": legenda})["id"])
@@ -217,6 +235,37 @@ def main():
     except Exception as e:  # noqa: BLE001
         print(f"SEM CONEXÃO com o Instagram: {e}")
         return 1
+    falhas = rodada(pastas, reg, agora, args)
+    falhas += reserva(reg, agora, args)
+    return 1 if falhas else 0
+
+
+def publicar(pasta, legenda, reg, agora, chave_reg=None):
+    """Prepara e publica uma pasta. Devolve 0 (ok) ou 1 (falha)."""
+    k = chave_reg or pasta.name
+    try:
+        rascunho = preparar(pasta, legenda)
+    except Exception as e:  # noqa: BLE001
+        print(f"- {k}: a preparação falhou, a próxima execução tenta de novo: {e}")   # nada foi ao ar: não anota
+        return 1
+    # Anota ANTES de publicar: se algo cair no meio, fica para conferência manual em vez de sair duas vezes
+    reg[k] = {"estado": "em andamento, conferir no perfil", "inicio": agora.isoformat()}
+    gravar_registro(reg)
+    try:
+        reg[k] = {"estado": "publicado", "id": api(f"{CONTA}/media_publish", {"creation_id": rascunho})["id"],
+                  "quando": datetime.now(BRASILIA).isoformat(timespec="seconds")}
+        print(f"- {k}: PUBLICADO")
+        falha = 0
+    except Exception as e:  # noqa: BLE001
+        reg[k] = {"estado": "falhou ao publicar, conferir no perfil", "erro": str(e)}
+        print(f"- {k}: FALHOU: {e}")
+        falha = 1
+    gravar_registro(reg)
+    return falha
+
+
+def rodada(pastas, reg, agora, args):
+    falhas = 0
     if not pastas:
         print("Nenhum post em aprovados.")
     for pasta in pastas:
@@ -240,25 +289,64 @@ def main():
         elif not args.publicar:
             print(f"- {pasta.name}: seria publicado agora")
         else:
-            try:
-                rascunho = preparar(pasta, legenda)
-            except Exception as e:  # noqa: BLE001
-                falhas += 1               # nada foi ao ar: não anota, para a próxima execução tentar de novo
-                print(f"- {pasta.name}: a preparação falhou, a próxima execução tenta de novo: {e}")
+            falhas += publicar(pasta, legenda, reg, agora)
+    return falhas
+
+
+def horario_vazio(reg, slot):
+    """True se nenhum post desse horário saiu (ou está saindo), nem dos aprovados nem da reserva."""
+    for k, v in reg.items():
+        h = horario(k) if not k.startswith("reserva/") else (datetime.fromisoformat(v["horario"]) if v.get("horario") else None)
+        if h == slot and not str(v.get("estado", "")).startswith("falhou"):
+            return False
+    return True
+
+
+def proxima_reserva(reg):
+    if not RESERVA.exists():
+        return []
+    return [p for p in sorted(RESERVA.iterdir()) if p.is_dir() and f"reserva/{p.name}" not in reg]
+
+
+def reserva(reg, agora, args):
+    """Post de segurança: se um horário fixo passou e nada saiu até 10 min depois, publica o próximo da reserva."""
+    for h in HORARIOS:
+        slot = agora.replace(hour=h, minute=0, second=0, microsecond=0)
+        if not (slot <= agora <= slot + ATRASO_MAXIMO) or not horario_vazio(reg, slot):
+            continue
+        if agora < slot + FOLGA_RESERVA:
+            if not (args.publicar and args.esperar):
+                print(f"- reserva: {slot:%H:%M} ainda vazio; se continuar vazio às {slot + FOLGA_RESERVA:%H:%M}, sai um post da reserva")
                 continue
-            # Anota ANTES de publicar: se algo cair no meio, fica para conferência manual em vez de sair duas vezes
-            reg[pasta.name] = {"estado": "em andamento, conferir no perfil", "inicio": agora.isoformat()}
-            gravar_registro(reg)
-            try:
-                reg[pasta.name] = {"estado": "publicado", "id": api(f"{CONTA}/media_publish", {"creation_id": rascunho})["id"],
-                                   "quando": datetime.now(BRASILIA).isoformat(timespec="seconds")}
-                print(f"- {pasta.name}: PUBLICADO")
-            except Exception as e:  # noqa: BLE001
-                falhas += 1
-                reg[pasta.name] = {"estado": "falhou ao publicar, conferir no perfil", "erro": str(e)}
-                print(f"- {pasta.name}: FALHOU: {e}")
-            gravar_registro(reg)
-    return 1 if falhas else 0
+            espera = (slot + FOLGA_RESERVA - agora).total_seconds() + 5
+            print(f"- reserva: {slot:%H:%M} vazio; esperando {espera / 60:.0f} min antes de usar a reserva", flush=True)
+            time.sleep(espera)
+            subprocess.run(["git", "-C", str(RAIZ), "pull", "--ff-only", "-q", "origin", "main"], check=False)
+            agora = datetime.now(BRASILIA)
+            pastas = sorted(p for p in APROVADOS.iterdir() if p.is_dir()) if APROVADOS.exists() else []
+            if rodada(pastas, reg, agora, args) == 0 and not horario_vazio(reg, slot):
+                continue            # o dono aprovou algo nesses 10 min e já saiu
+        fila = proxima_reserva(reg)
+        if not fila:
+            print(f"- reserva: {slot:%H:%M} ficou VAZIO e a reserva acabou. Avise o dono.")
+            return 1
+        pasta = fila[0]
+        legenda, problemas = conferir(pasta)
+        if problemas:
+            print(f"- reserva/{pasta.name}: NÃO vai sair: {'; '.join(problemas)}")
+            return 1
+        if not args.publicar:
+            print(f"- reserva: {slot:%H:%M} ficou vazio; sairia reserva/{pasta.name} (restam {len(fila) - 1} depois dele)")
+            continue
+        print(f"- reserva: {slot:%H:%M} ficou vazio; publicando reserva/{pasta.name}")
+        falha = publicar(pasta, legenda, reg, agora, f"reserva/{pasta.name}")
+        reg[f"reserva/{pasta.name}"]["horario"] = slot.isoformat()
+        gravar_registro(reg)
+        if len(fila) - 1 <= 2:
+            print(f"- reserva: ATENÇÃO, restam só {len(fila) - 1} posts na reserva")
+        if falha:
+            return 1
+    return 0
 
 
 if __name__ == "__main__":
