@@ -87,5 +87,10 @@
  "2026-12-16 19h - Reels Submarino nuclear (postado à mão pelo dono)": {
   "estado": "publicado manualmente pelo dono no app (horário ocupado; reserva não deve sair)",
   "quando": "2026-12-16T19:00:00-03:00"
+ },
+ "2026-12-17 08h - C-390 Coreia do Sul": {
+  "estado": "publicado",
+  "id": "18156841996572605",
+  "quando": "2026-12-17T08:00:17-03:00"
  }
 }
