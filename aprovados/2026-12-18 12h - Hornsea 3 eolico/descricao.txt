@@ -1,0 +1,15 @@
+O maior parque eólico no mar do mundo começou a mandar energia para a rede. É o Hornsea 3, da empresa dinamarquesa Ørsted, a 120 km da costa da Inglaterra, no Mar do Norte. As primeiras turbinas já estão ligadas e a geração vai aumentar conforme as outras entram em operação.
+
+Quando estiver completo, serão 197 turbinas de 15 MW cada, somando 2,9 GW: energia para mais de 3,3 milhões de casas no Reino Unido. Para comparar, é cerca de um quinto da potência de Itaipu. Cada turbina tem mais de 278 metros acima do mar, quase o dobro da roda-gigante London Eye, e pás de 115 m de comprimento.
+
+Como o parque fica longe da costa, a energia viaja por 160 km de cabos no fundo do mar e é convertida em corrente contínua de alta tensão (HVDC), que perde menos energia em longas distâncias, antes de chegar à rede. A obra custa cerca de 8,5 bilhões de libras.
+
+Na foto, um parque eólico no mar na França (não é o Hornsea 3).
+
+ENGLISH
+Ørsted's Hornsea 3, 120 km off the English coast, has delivered first power. When complete it will have 197 turbines of 15 MW (2.9 GW), enough for more than 3.3 million UK homes, about a fifth of Brazil's Itaipu dam. Each turbine stands over 278 m above sea level, with 115 m blades, and power reaches shore through 160 km of subsea cables and HVDC converter stations. Photo: an offshore wind farm in France.
+
+Fonte/Source: Ørsted (17/12/2026); Interesting Engineering (18/12/2026).
+Imagem/Image: "Parc d'éoliennes offshore (série 5-5)", de Olivier Dugornay/IFREMER (CC BY 4.0), via Wikimedia Commons. Recortada e com texto adicionado: creativecommons.org/licenses/by/4.0
+
+#engenharia #energiaeolica #energiarenovavel #engenhariaeletrica #offshore
