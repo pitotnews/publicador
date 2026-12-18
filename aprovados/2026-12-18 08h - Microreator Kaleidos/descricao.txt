@@ -1,0 +1,13 @@
+Um reator nuclear pequeno o bastante para viajar de caminhão acaba de ser ligado pela primeira vez. O Kaleidos, da empresa americana Radiant, atingiu a criticidade (o momento em que a reação em cadeia passa a se sustentar sozinha) em 16 de dezembro, no Laboratório Nacional de Idaho, nos EUA.
+
+É um microrreator de cerca de 1 MW de eletricidade (3 MW de calor), resfriado a gás hélio e com combustível TRISO: pequenas esferas de urânio revestidas de camadas de carbono e cerâmica que seguram o material mesmo em temperaturas muito altas. A unidade testada é igual à que a empresa quer vender e foi levada por estrada da fábrica, na Califórnia, até Idaho. A ideia é levar energia a lugares isolados, bases militares e centros de dados.
+
+O teste acontece no DOME, uma instalação montada dentro da cúpula de contenção do EBR-II, um reator experimental desativado (na foto). Os próximos passos são chegar à potência máxima e funcionar 150 horas seguidas sem intervenção de operadores. É o sexto reator de nova geração a atingir a criticidade nos EUA desde junho.
+
+ENGLISH
+Radiant's Kaleidos, a road-transportable microreactor (about 1 MW electric, 3 MW thermal, helium-cooled, TRISO fuel), reached first criticality on 16 December at Idaho National Laboratory. It is the first reactor tested in the DOME facility, built inside the containment dome of the former EBR-II reactor (pictured). Next steps: full power and 150 hours of continuous operation without operator intervention.
+
+Fonte/Source: World Nuclear News (17/12/2026); POWER Magazine (16/12/2026).
+Imagem/Image: "Experimental Breeder Reactor II", Argonne National Laboratory-West (domínio público/public domain), via Wikimedia Commons. Recortada e com texto adicionado.
+
+#engenharia #energianuclear #reator #energia #engenhariaeletrica
