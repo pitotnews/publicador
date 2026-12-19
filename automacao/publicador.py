@@ -30,6 +30,7 @@ APROVADOS = RAIZ / "aprovados"
 RESERVA = RAIZ / "reserva"                         # posts de segurança, aprovados pelo dono, atemporais
 HORARIOS = (8, 19)                                # horários fixos (decisão do dono, 16/12)
 FOLGA_RESERVA = timedelta(minutes=10)             # se nada sair até 10 min depois do horário, sai um da reserva
+ANTECEDENCIA_MANUAL = timedelta(minutes=90)      # post feito à mão até 90 min antes do horário já ocupa o horário
 REGISTRO = RAIZ / "dados" / "publicados.json"
 API = "https://graph.facebook.com/v27.0/"
 CONTA = "17841465473963513"                      # @pitotnews
@@ -302,6 +303,15 @@ def horario_vazio(reg, slot):
     return True
 
 
+def postado_a_mao(slot):
+    """Post que já está no perfil perto desse horário (ex.: Reels que o dono postou pelo app às 18h50), ou None."""
+    for m in api(f"{CONTA}/media?fields=caption,timestamp&limit=10").get("data", []):
+        quando = datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z").astimezone(BRASILIA)
+        if slot - ANTECEDENCIA_MANUAL <= quando <= slot + ATRASO_MAXIMO:
+            return f"{quando:%H:%M} \"{' '.join((m.get('caption') or '').split())[:50]}\""
+    return None
+
+
 def proxima_reserva(reg):
     if not RESERVA.exists():
         return []
@@ -326,6 +336,14 @@ def reserva(reg, agora, args):
             pastas = sorted(p for p in APROVADOS.iterdir() if p.is_dir()) if APROVADOS.exists() else []
             if rodada(pastas, reg, agora, args) == 0 and not horario_vazio(reg, slot):
                 continue            # o dono aprovou algo nesses 10 min e já saiu
+        try:                              # olha o perfil de verdade: o dono pode ter postado pelo app
+            manual = postado_a_mao(slot)
+        except Exception as e:  # noqa: BLE001
+            print(f"- reserva: não consegui conferir o perfil, então não publico nada ({e})")
+            return 1
+        if manual:
+            print(f"- reserva: {slot:%H:%M} já tem post no perfil ({manual}); a reserva não sai")
+            continue
         fila = proxima_reserva(reg)
         if not fila:
             print(f"- reserva: {slot:%H:%M} ficou VAZIO e a reserva acabou. Avise o dono.")
