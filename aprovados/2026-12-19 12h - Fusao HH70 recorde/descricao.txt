@@ -1,0 +1,15 @@
+Um reator de fusão nuclear em Xangai, na China, manteve o plasma aceso por 19.835 segundos, cerca de 5 horas e meia. O anúncio é da empresa privada Energy Singularity, dona do reator HH70.
+
+O recorde anterior entre os tokamaks, o tipo de reator em forma de rosquinha, era do TRIAM-1M, do Japão: 18.974 segundos, marca de 2003.
+
+Por que é tão difícil? O plasma é um gás tão quente que não pode encostar em nenhuma parede. Quem o segura no ar são campos magnéticos, e qualquer instabilidade apaga tudo. O HH70 usa ímãs supercondutores de alta temperatura, que criam campos fortes gastando menos energia.
+
+Ainda falta muito para virar usina: a empresa não informou a temperatura deste teste nem geração de energia. Em um teste anterior, divulgado em 8 de dezembro, foram cerca de 10 milhões de graus; uma usina de fusão vai precisar passar de 100 milhões.
+
+ENGLISH
+A fusion reactor in Shanghai, China, kept its plasma running for 19,835 seconds, about 5.5 hours, according to its owner, the private company Energy Singularity. The previous tokamak record, 18,974 seconds, was set by Japan's TRIAM-1M in 2003. The HH70 uses high-temperature superconducting magnets. The company has not disclosed the temperature of this run or any power output; a fusion plant will need more than 100 million degrees Celsius.
+
+Fonte/Source: The Independent e IFLScience (18/12/2026); Live Science; Interesting Engineering (08/12/2026).
+Imagem/Image: "2017 TOCAMAC Fusion Chamber N0689", de Rswilcox (CC BY-SA 4.0), via Wikimedia Commons. Foto ilustrativa: mostra o interior de outro tokamak, o DIII-D, nos Estados Unidos, e não o HH70. Recortada e com texto adicionado; esta versão segue a mesma licença: creativecommons.org/licenses/by-sa/4.0
+
+#engenharia #fusaonuclear #energia #ciencia #tecnologia
