@@ -1,0 +1,38 @@
+name: Radar de notícias
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radar
+  cancel-in-progress: false
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          sparse-checkout: |
+            radar
+            dados
+      - name: Olhar as notícias
+        env:
+          NTFY_TOPICO: ${{ secrets.NTFY_TOPICO }}
+        run: python3 radar/radar.py --avisar --historico dados/radar.json
+      - name: Guardar o que já foi avisado
+        run: |
+          [ -f dados/radar.json ] || exit 0
+          git add dados/radar.json
+          git diff --cached --quiet && exit 0
+          git config user.name "pitotnews-publicador"
+          git config user.email "pitotnews@users.noreply.github.com"
+          git commit -m "Radar: aviso enviado"
+          git pull --rebase origin main
+          git push origin HEAD:main

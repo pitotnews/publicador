@@ -1,0 +1,443 @@
+{
+ "feeds": [
+  {
+   "nome": "Simple Flying",
+   "area": "aeronautica",
+   "pais": "INT",
+   "url": "https://simpleflying.com/feed/"
+  },
+  {
+   "nome": "NASA (releases)",
+   "area": "espaco",
+   "pais": "INT",
+   "url": "https://www.nasa.gov/news-release/feed/"
+  },
+  {
+   "nome": "NASA",
+   "area": "espaco",
+   "pais": "INT",
+   "url": "https://www.nasa.gov/feed/"
+  },
+  {
+   "nome": "Aeroflap",
+   "area": "aeronautica",
+   "pais": "BR",
+   "url": "https://www.aeroflap.com.br/feed/"
+  },
+  {
+   "nome": "The Air Current",
+   "area": "aeronautica",
+   "pais": "INT",
+   "url": "https://theaircurrent.com/feed/"
+  },
+  {
+   "nome": "SpaceNews",
+   "area": "espaco",
+   "pais": "INT",
+   "url": "https://spacenews.com/feed/"
+  },
+  {
+   "nome": "Space.com",
+   "area": "espaco",
+   "pais": "INT",
+   "url": "https://www.space.com/feeds/all"
+  },
+  {
+   "nome": "Aerospace America (AIAA)",
+   "area": "aeronautica",
+   "pais": "INT",
+   "url": "https://aerospaceamerica.aiaa.org/feed/"
+  },
+  {
+   "nome": "Airway",
+   "area": "aeronautica",
+   "pais": "BR",
+   "url": "https://www.airway.com.br/feed/"
+  },
+  {
+   "nome": "Aviation Week",
+   "area": "aeronautica",
+   "pais": "INT",
+   "url": "https://aviationweek.com/rss.xml"
+  },
+  {
+   "nome": "FlightGlobal",
+   "area": "aeronautica",
+   "pais": "INT",
+   "url": "https://www.flightglobal.com/rss"
+  },
+  {
+   "nome": "AeroTime",
+   "area": "aeronautica",
+   "pais": "INT",
+   "url": "https://www.aerotime.aero/feed"
+  },
+  {
+   "nome": "IEEE Spectrum",
+   "area": "geral",
+   "pais": "INT",
+   "url": "https://spectrum.ieee.org/feeds/feed.rss"
+  },
+  {
+   "nome": "Interesting Engineering",
+   "area": "geral",
+   "pais": "INT",
+   "url": "https://interestingengineering.com/feed"
+  },
+  {
+   "nome": "Engenharia 360",
+   "area": "geral",
+   "pais": "BR",
+   "url": "https://engenharia360.com/feed/"
+  },
+  {
+   "nome": "New Atlas",
+   "area": "geral",
+   "pais": "INT",
+   "url": "https://newatlas.com/index.rss"
+  },
+  {
+   "nome": "ScienceDaily Engenharia",
+   "area": "geral",
+   "pais": "INT",
+   "url": "https://www.sciencedaily.com/rss/matter_energy/engineering.xml"
+  },
+  {
+   "nome": "MIT News Engenharia",
+   "area": "geral",
+   "pais": "INT",
+   "url": "https://news.mit.edu/rss/topic/engineering"
+  },
+  {
+   "nome": "TechXplore",
+   "area": "geral",
+   "pais": "INT",
+   "url": "https://techxplore.com/rss-feed/"
+  },
+  {
+   "nome": "New Scientist Tecnologia",
+   "area": "geral",
+   "pais": "INT",
+   "url": "https://www.newscientist.com/subject/technology/feed/"
+  },
+  {
+   "nome": "Ars Technica Ciência",
+   "area": "geral",
+   "pais": "INT",
+   "url": "https://arstechnica.com/science/feed/"
+  },
+  {
+   "nome": "New Civil Engineer",
+   "area": "civil",
+   "pais": "INT",
+   "url": "https://www.newcivilengineer.com/feed"
+  },
+  {
+   "nome": "Construction Dive",
+   "area": "civil",
+   "pais": "INT",
+   "url": "https://www.constructiondive.com/feeds/news/"
+  },
+  {
+   "nome": "World Nuclear News",
+   "area": "nuclear",
+   "pais": "INT",
+   "url": "https://www.world-nuclear-news.org/rss"
+  },
+  {
+   "nome": "Electrek",
+   "area": "eletrica",
+   "pais": "INT",
+   "url": "https://electrek.co/feed/"
+  },
+  {
+   "nome": "CleanTechnica",
+   "area": "energia",
+   "pais": "INT",
+   "url": "https://cleantechnica.com/feed/"
+  },
+  {
+   "nome": "Utility Dive",
+   "area": "energia",
+   "pais": "INT",
+   "url": "https://www.utilitydive.com/feeds/news/"
+  },
+  {
+   "nome": "Chemical Engineering",
+   "area": "quimica",
+   "pais": "INT",
+   "url": "https://www.chemengonline.com/feed/"
+  },
+  {
+   "nome": "The Robot Report",
+   "area": "mecanica",
+   "pais": "INT",
+   "url": "https://www.therobotreport.com/feed/"
+  },
+  {
+   "nome": "Nature Electronics",
+   "area": "eletrica",
+   "pais": "INT",
+   "url": "https://www.nature.com/natelectron.rss"
+  },
+  {
+   "nome": "The War Zone",
+   "area": "aeronautica",
+   "pais": "INT",
+   "url": "https://www.thedrive.com/the-war-zone/feed"
+  },
+  {
+   "nome": "Engineering.com",
+   "area": "geral",
+   "pais": "INT",
+   "url": "https://www.engineering.com/feed/"
+  },
+  {
+   "nome": "Engenharia é",
+   "area": "geral",
+   "pais": "BR",
+   "url": "https://www.engenhariae.com.br/feed"
+  },
+  {
+   "nome": "POWER Magazine",
+   "area": "energia",
+   "pais": "INT",
+   "url": "https://www.powermag.com/feed/"
+  },
+  {
+   "nome": "Offshore Energy",
+   "area": "energia",
+   "pais": "INT",
+   "url": "https://www.offshore-energy.biz/feed/"
+  },
+  {
+   "nome": "Petronotícias",
+   "area": "energia",
+   "pais": "BR",
+   "url": "https://www.petronoticias.com.br/feed/"
+  },
+  {
+   "nome": "Revista O Empreiteiro",
+   "area": "civil",
+   "pais": "BR",
+   "url": "https://www.revistaoe.com.br/feed/"
+  },
+  {
+   "nome": "Agência FAPESP",
+   "area": "geral",
+   "pais": "BR",
+   "url": "https://agencia.fapesp.br/rss/"
+  },
+  {
+   "nome": "Jornal da USP",
+   "area": "geral",
+   "pais": "BR",
+   "url": "https://jornal.usp.br/feed/"
+  },
+  {
+   "nome": "Nature (últimas)",
+   "area": "geral",
+   "pais": "INT",
+   "url": "https://www.nature.com/nature.rss"
+  },
+  {
+   "nome": "NASA JPL",
+   "area": "espaco",
+   "pais": "INT",
+   "url": "https://www.jpl.nasa.gov/feeds/news"
+  },
+  {
+   "nome": "Ars Technica Espaço",
+   "area": "espaco",
+   "pais": "INT",
+   "url": "https://arstechnica.com/space/feed/"
+  },
+  {
+   "nome": "The Verge Ciência",
+   "area": "geral",
+   "pais": "INT",
+   "url": "https://www.theverge.com/rss/science/index.xml"
+  },
+  {
+   "nome": "IEEE Spectrum Aeroespacial",
+   "area": "aeronautica",
+   "pais": "INT",
+   "url": "https://spectrum.ieee.org/feeds/topic/aerospace.rss"
+  },
+  {
+   "nome": "IEEE Spectrum Energia",
+   "area": "energia",
+   "pais": "INT",
+   "url": "https://spectrum.ieee.org/feeds/topic/energy.rss"
+  },
+  {
+   "nome": "Simple Flying Aviação",
+   "area": "aeronautica",
+   "pais": "INT",
+   "url": "https://simpleflying.com/feed/category/aviation-news/"
+  },
+  {
+   "nome": "Tecnoblog",
+   "area": "geral",
+   "pais": "BR",
+   "url": "https://tecnoblog.net/feed/"
+  },
+  {
+   "nome": "Canaltech Ciência",
+   "area": "geral",
+   "pais": "BR",
+   "url": "https://canaltech.com.br/rss/ciencia/"
+  },
+  {
+   "nome": "Olhar Digital",
+   "area": "geral",
+   "pais": "BR",
+   "url": "https://olhardigital.com.br/feed/"
+  },
+  {
+   "nome": "ESA",
+   "area": "espaco",
+   "pais": "INT",
+   "url": "https://www.esa.int/rssfeed/TopNews"
+  },
+  {
+   "nome": "Motorsport.com F1",
+   "area": "mecanica",
+   "pais": "INT",
+   "url": "https://www.motorsport.com/rss/f1/news/"
+  },
+  {
+   "nome": "The Race",
+   "area": "mecanica",
+   "pais": "INT",
+   "url": "https://www.the-race.com/rss/"
+  },
+  {
+   "nome": "Racecar Engineering",
+   "area": "mecanica",
+   "pais": "INT",
+   "url": "https://www.racecar-engineering.com/feed/"
+  },
+  {
+   "nome": "Autosport F1",
+   "area": "mecanica",
+   "pais": "INT",
+   "url": "https://www.autosport.com/rss/f1/news/"
+  },
+  {
+   "nome": "Motorsport Brasil F1",
+   "area": "mecanica",
+   "pais": "BR",
+   "url": "https://motorsport.uol.com.br/rss/f1/news/"
+  },
+  {
+   "nome": "FIA",
+   "area": "mecanica",
+   "pais": "INT",
+   "url": "https://www.fia.com/rss/news"
+  },
+  {
+   "nome": "Formula1.com",
+   "area": "mecanica",
+   "pais": "INT",
+   "url": "https://www.formula1.com/content/fom-website/en/latest/all.xml"
+  }
+ ],
+ "google_news": [
+  {
+   "busca": "Embraer",
+   "area": "aeronautica",
+   "idioma": "pt"
+  },
+  {
+   "busca": "engenharia aeronáutica",
+   "area": "aeronautica",
+   "idioma": "pt"
+  },
+  {
+   "busca": "engenharia civil obra",
+   "area": "civil",
+   "idioma": "pt"
+  },
+  {
+   "busca": "usina nuclear Angra",
+   "area": "nuclear",
+   "idioma": "pt"
+  },
+  {
+   "busca": "engenharia inovação Brasil",
+   "area": "geral",
+   "idioma": "pt"
+  },
+  {
+   "busca": "aerospace engineering breakthrough",
+   "area": "aeronautica",
+   "idioma": "en"
+  },
+  {
+   "busca": "jet engine new technology",
+   "area": "aeronautica",
+   "idioma": "en"
+  },
+  {
+   "busca": "nuclear reactor engineering",
+   "area": "nuclear",
+   "idioma": "en"
+  },
+  {
+   "busca": "fusion energy",
+   "area": "nuclear",
+   "idioma": "en"
+  },
+  {
+   "busca": "civil engineering megaproject",
+   "area": "civil",
+   "idioma": "en"
+  },
+  {
+   "busca": "chemical engineering breakthrough",
+   "area": "quimica",
+   "idioma": "en"
+  },
+  {
+   "busca": "materials science new material",
+   "area": "materiais",
+   "idioma": "en"
+  },
+  {
+   "busca": "robotics engineering",
+   "area": "mecanica",
+   "idioma": "en"
+  },
+  {
+   "busca": "battery technology breakthrough",
+   "area": "eletrica",
+   "idioma": "en"
+  },
+  {
+   "busca": "semiconductor engineering",
+   "area": "eletrica",
+   "idioma": "en"
+  },
+  {
+   "busca": "Fórmula 1 atualização carro regulamento técnico",
+   "area": "mecanica",
+   "idioma": "pt"
+  },
+  {
+   "busca": "F1 technical upgrade aerodynamics",
+   "area": "mecanica",
+   "idioma": "en"
+  },
+  {
+   "busca": "F1 power unit engineering",
+   "area": "mecanica",
+   "idioma": "en"
+  },
+  {
+   "busca": "Fórmula SAE Brasil",
+   "area": "mecanica",
+   "idioma": "pt"
+  }
+ ]
+}
