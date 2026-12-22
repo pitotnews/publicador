@@ -149,13 +149,13 @@ def topico():
 
 
 def historico(arq, top):
-    """O que já foi avisado, por qualquer um dos dois lados. As palavras-chave vão nas etiquetas da mensagem (k-...)."""
+    """O que já foi avisado, por qualquer um dos dois lados. As palavras-chave vão escondidas no fim do link (#k=...)."""
     h = json.loads(arq.read_text()) if arq.exists() else []
     if os.environ.get("RADAR_REPO"):
         try: h += json.loads(pedir(HISTORICO_WEB.format(os.environ["RADAR_REPO"])))
         except Exception: pass                                                                 # ainda não existe
     for l in pedir(NTFY + top + "/json?poll=1&since=12h").splitlines():                        # se falhar, a rodada para: melhor calar que repetir
-        m = json.loads(l); k = [t[2:] for t in m.get("tags", []) if t.startswith("k-")]
+        m = json.loads(l); k = m.get("click", "").partition("#k=")[2].split(".") if "#k=" in m.get("click", "") else [t[2:] for t in m.get("tags", []) if t.startswith("k-")]
         if k: h.append({"titulo": m.get("title", ""), "chave": k, "quando": datetime.fromtimestamp(m["time"], timezone.utc).isoformat()})
     un = {}
     for x in sorted(h, key=lambda x: x["quando"]): un.setdefault(tuple(sorted(x["chave"])), {k: x[k] for k in ("titulo", "chave", "quando")})
@@ -165,7 +165,7 @@ def historico(arq, top):
 def avisar(a, top):
     tempo = f"{a['min']} min" if a["min"] < 60 else f"{a['min'] // 60}h{a['min'] % 60:02d}"
     corpo = {"topic": top, "title": ("ATUALIZOU: " if a.get("novo") else "ENORME: " if a["nota"] >= NOTA_ENORME else "") + a["titulo"][:150], "message": f"{a['sites']} sites em {tempo}. Toque para ler. Para virar post, mande ao Claude: \"faz esse\".",
-             "tags": ["rotating_light"] + ["k-" + w for w in a["chave"]], "priority": 5 if a["nota"] >= NOTA_ENORME else 4, "click": a["link"]}
+             "tags": ["rotating_light"], "priority": 5 if a["nota"] >= NOTA_ENORME else 4, "click": a["link"] + "#k=" + ".".join(a["chave"])}
     pedir(NTFY, json.dumps(corpo).encode())
 
 
