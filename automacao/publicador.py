@@ -28,7 +28,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 APROVADOS = RAIZ / "aprovados"
 RESERVA = RAIZ / "reserva"                         # posts de segurança, aprovados pelo dono, atemporais
-HORARIOS = (8, 19)                                # horários fixos (decisão do dono, 16/12)
+HORARIOS = ()                                     # horários em que a reserva sai sozinha. Vazio = desligada (dono, 22/12: só carrossel 12h e Reels 19h; a reserva é de fotos)
 FOLGA_RESERVA = timedelta(minutes=10)             # se nada sair até 10 min depois do horário, sai um da reserva
 ANTECEDENCIA_MANUAL = timedelta(minutes=90)      # post feito à mão até 90 min antes do horário já ocupa o horário
 REGISTRO = RAIZ / "dados" / "publicados.json"
@@ -76,7 +76,8 @@ def tamanho_jpeg(dados):
     return None
 
 
-DIAS_DE_REELS = (1, 4)                           # terça e sexta (segunda = 0)
+DIAS_DE_REELS = (1, 4)                           # terça e sexta (segunda = 0), regra até 22/12/2026
+REELS_TODO_DIA = "2026-12-23"                    # desta data em diante, 19h é Reels todos os dias (dono, 22/12)
 HORA_DOS_REELS = 19
 VIDEO_MAX_MB = 95                                # o GitHub não aceita arquivos acima de 100 MB
 
@@ -101,9 +102,9 @@ def conferir(pasta):
     txt, imgs, vid = pasta / "descricao.txt", imagens(pasta), video(pasta)
     hora = horario(pasta.name)
     # exceção pontual autorizada pelo dono: arquivo "excecao-feed.txt" na pasta libera post de feed nesse horário
-    if hora and hora.weekday() in DIAS_DE_REELS and hora.hour == HORA_DOS_REELS and not vid \
+    if hora and (hora.weekday() in DIAS_DE_REELS or f"{hora:%Y-%m-%d}" >= REELS_TODO_DIA) and hora.hour == HORA_DOS_REELS and not vid \
             and not (pasta / "excecao-feed.txt").exists():
-        problemas.append("terça e sexta às 19h são só Reels (falta reels.mp4)")
+        problemas.append("às 19h é só Reels (falta reels.mp4)")
     if vid:
         dados = vid.read_bytes()[:12]
         if dados[4:8] != b"ftyp":
