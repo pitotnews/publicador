@@ -1,0 +1,14 @@
+O "carro voador" da Embraer completou a etapa que faltava: trocar os rotores pelas asas em pleno voo. O protótipo da Eve, empresa do grupo, decolou como helicóptero, voou como avião e pousou de novo na vertical. O teste foi em Gavião Peixoto, no interior de São Paulo, e foi anunciado nesta terça-feira, 22 de dezembro.
+
+Funciona assim: oito rotores levantam a aeronave do chão. No ar, uma hélice na traseira empurra o protótipo para a frente. Quando a velocidade é suficiente, as asas passam a segurar todo o peso e o computador desliga os oito rotores. Na volta, eles religam sozinhos para o pouso.
+
+Essa troca é importante porque voar com as asas gasta bem menos energia do que ficar pendurado nos rotores, e o veículo é elétrico.
+
+O protótipo chegou a 157 km/h, no último de uma série de oito voos. Ele voa sem ninguém a bordo.
+
+Ainda falta bastante. Seis novos protótipos começam a ser montados em 2027, e os voos com piloto estão previstos para o segundo semestre. A certificação, que no plano original sairia em 2026, agora é esperada para 2028.
+
+Fonte/Source: Eve Air Mobility, via Aviation News (22/12/2026); Airway (22/12/2026); AIN (22/12/2026).
+Imagem/Image: "Embraer EVE", de Ricardo Stuckert / PR (CC BY-SA 4.0), via Wikimedia Commons. Foto ilustrativa: mostra o mesmo protótipo em voo pairado, em março de 2026, e não o teste anunciado agora. Recortada e com texto adicionado; esta versão segue a mesma licença: creativecommons.org/licenses/by-sa/4.0
+
+#engenharia #aviacao #embraer #carrovoador #tecnologia
