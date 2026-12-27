@@ -1,0 +1,13 @@
+A que velocidade um carro de Fórmula 1 grudaria no teto?
+
+O ar que passa pelas asas e por baixo do carro empurra ele contra a pista. Segundo a Mercedes, perto de 150 km/h esse empurrão já é igual ao peso do carro. Como a força cresce com o quadrado da velocidade, a cerca de 210 km/h ela chega ao dobro. É a folga que ele precisaria para ficar no teto e ainda ter aderência.
+
+É uma conta, não um teste: até onde encontramos, nenhum F1 fez isso. O motor, o óleo e o combustível também não foram feitos para funcionar de cabeça para baixo.
+
+A abertura é uma cena real, girada 90 graus. O túnel é uma animação nossa, com valores aproximados.
+
+Fonte: Mercedes-AMG F1.
+Vídeo: Chester Ng, Goodwood Festival of Speed 2026, via Wikimedia Commons, CC BY 4.0 (creativecommons.org/licenses/by/4.0), e animação Pitot News.
+Música: "Lightless Dawn", Kevin MacLeod (incompetech.com), CC BY 4.0. Efeitos sonoros: Freesound, domínio público (CC0).
+
+#engenharia #curiosidades #formula1 #f1 #aerodinamica
