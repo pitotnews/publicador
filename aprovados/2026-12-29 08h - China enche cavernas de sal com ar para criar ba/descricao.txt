@@ -1,0 +1,12 @@
+Uma usina em Feicheng, no leste da China, passou no primeiro teste completo de uma ideia curiosa: guardar energia como ar comprimido, dentro de cavernas de sal. A primeira unidade, de 300 megawatts, foi ligada em 24 de dezembro, segundo a construtora estatal PowerChina.
+
+Funciona como encher e esvaziar um balão. Quando sobra eletricidade na rede, ela move compressores que empurram o ar para as cavernas deixadas pela mineração de sal. Quando falta, o ar sai com força e gira as turbinas, que devolvem a energia. O calor da compressão também é aproveitado: fica guardado em água sob pressão, a 224 °C.
+
+Com as duas unidades prontas, serão 600 megawatts por seis horas seguidas. A empresa diz que é a maior capacidade de armazenamento do mundo nesse tipo de usina e calcula que a energia devolvida em um ano equivale ao consumo de cerca de 600 mil casas.
+
+Ainda falta chegar lá. No teste, a unidade guardou energia por oito horas e gerou por duas, e o projeto prevê seis. A empresa não informou quando a usina começa a operar comercialmente, nem quanta energia se perde no caminho.
+
+Fonte/Source: Interesting Engineering, Global Times.
+Imagem/Image: "Gallery above Mina Rudolf, Turda salt mine, Turda, 2017", de DimiTalen (CC0), via Wikimedia Commons. Foto ilustrativa: mina de sal de Turda, na Romênia. Recortada e com texto adicionado.
+
+#engenharia #curiosidades #energia #china #tecnologia
