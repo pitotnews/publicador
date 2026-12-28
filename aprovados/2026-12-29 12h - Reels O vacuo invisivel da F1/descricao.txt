@@ -1,0 +1,16 @@
+Por que um carro de Fórmula 1 anda tão colado no outro?
+
+O carro da frente empurra o ar e abre caminho. Atrás dele fica uma esteira de ar mais lento e bagunçado: é o vácuo. Quem entra ali enfrenta menos resistência e ganha velocidade na reta.
+
+O problema vem na curva. As asas e o fundo do carro precisam de ar limpo para empurrar o carro contra o chão. Na previsão da FIA para os carros de 2026, quem está a 10 metros do outro fica com cerca de 80% dessa força. A 20 metros, com cerca de 90%.
+
+Por isso o piloto cola na reta, sai do vácuo e ultrapassa. Aí os papéis se invertem: quem ficou para trás ganha o mesmo vácuo.
+
+As linhas de ar são uma animação nossa, para mostrar a ideia. Os números são de simulação, não de medição na pista.
+
+Fonte: The Race, com dados da FIA.
+Vídeo: "Formula 1 Turkish GP 2021 - 2", SAİT71, via Wikimedia Commons, CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0), recortado e em câmera lenta, e animação Pitot News. Foto do GP da Malásia de 2017: Morio, via Wikimedia Commons, CC BY-SA 4.0, recortada e animada.
+Carro 3D: "F1 2026 concept", Qvist_designs, via Sketchfab, CC BY 4.0 (creativecommons.org/licenses/by/4.0), com pintura e piloto nossos.
+Som da abertura: gravado na pista, do mesmo vídeo. Outros efeitos: Freesound, domínio público (CC0).
+
+#engenharia #curiosidades #formula1 #f1 #aerodinamica
