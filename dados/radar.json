@@ -138,5 +138,19 @@
    "autoriz"
   ],
   "quando": "2026-12-29T21:42:07+00:00"
+ },
+ {
+  "titulo": "Ação da SpaceX cai 3% após Anthropic barrar uso do Claude no Grok",
+  "chave": [
+   "anthrop",
+   "grok",
+   "spacex",
+   "used",
+   "train",
+   "claude",
+   "covertl",
+   "access"
+  ],
+  "quando": "2026-12-30T17:21:42+00:00"
  }
 ]
