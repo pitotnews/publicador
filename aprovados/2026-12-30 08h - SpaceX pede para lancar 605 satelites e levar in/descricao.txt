@@ -1,0 +1,12 @@
+A SpaceX quer montar uma espécie de Starlink para a Lua. Na segunda-feira, 28 de dezembro, a empresa pediu ao governo dos Estados Unidos autorização para lançar 605 satélites. O projeto se chama Lunarlink.
+
+A rede teria duas partes. Seriam 288 satélites em volta da Lua, para atender quem estiver na superfície, e outros 317 no caminho entre a Terra e a Lua, para falar com as naves em viagem. A maior parte dos dados voltaria por laser até os satélites da Starlink, que já giram em torno da Terra.
+
+O problema é antigo: quando uma nave passa por trás da Lua, a própria Lua bloqueia o sinal. Em abril de 2026, os quatro astronautas da Artemis II ficaram cerca de 40 minutos sem contato com a Terra. A foto deste post foi feita nessa missão, com a Terra sumindo atrás da Lua.
+
+Por enquanto, é só um pedido. A FCC, agência americana que regula as comunicações, ainda precisa aprovar. A SpaceX não informou quanto a rede custaria nem quando começaria a lançar os satélites, que durariam até cinco anos cada um.
+
+Fonte/Source: AeroTime, Interesting Engineering, Olhar Digital.
+Imagem/Image: "A Breathtaking Earthset from Orion (art002e021278)", de NASA (domínio público), via Wikimedia Commons. Recortada e com texto adicionado.
+
+#engenharia #curiosidades #spacex #lua #espaco
