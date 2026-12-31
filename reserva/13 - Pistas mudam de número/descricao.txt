@@ -1,0 +1,12 @@
+O número pintado no começo de uma pista de pouso é uma direção. Ele mostra para onde a pista aponta na bússola, arredondado e sem o último zero: a pista 28 aponta para perto de 280 graus.
+
+O problema é que o norte magnético da Terra não fica parado. Ele se desloca aos poucos, e a direção que a bússola marca muda junto. A pista continua no mesmo lugar, mas o número deixa de estar certo.
+
+Foi o que aconteceu no aeroporto de Guarulhos, em São Paulo. Em setembro de 2022, as pistas 09 e 27 viraram 10 e 28. Foi a primeira troca desde a inauguração, em 1985.
+
+Não basta pintar o asfalto: é preciso mudar também as placas, as cartas de navegação e os sistemas usados pelos pilotos e pelo controle de voo.
+
+Fonte/Source: Olhar Digital; Gazeta de S. Paulo; NOAA.
+Imagem/Image: "Brussels Airport Runway 25 R", de Lucash (CC BY-SA 3.0), via Wikimedia Commons. Foto ilustrativa: Pista do aeroporto de Bruxelas, na Bélgica. Recortada e com texto adicionado; esta versão segue a mesma licença: creativecommons.org/licenses/by-sa/3.0
+
+#engenharia #curiosidades #aviacao #aeroporto #ciencia
