@@ -28,7 +28,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 APROVADOS = RAIZ / "aprovados"
 RESERVA = RAIZ / "reserva"                         # posts de segurança, aprovados pelo dono, atemporais
-HORARIOS = ()                                     # horários em que a reserva sai sozinha. Vazio = desligada (dono, 22/12: só carrossel 12h e Reels 19h; a reserva é de fotos)
+HORARIOS = (8,)                                   # horários em que a reserva sai sozinha se ficar vazio (dono, 31/12: religada só às 8h)
 FOLGA_RESERVA = timedelta(minutes=10)             # se nada sair até 10 min depois do horário, sai um da reserva
 ANTECEDENCIA_MANUAL = timedelta(minutes=90)      # post feito à mão até 90 min antes do horário já ocupa o horário
 REGISTRO = RAIZ / "dados" / "publicados.json"
